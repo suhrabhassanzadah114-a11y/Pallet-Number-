@@ -1,0 +1,23 @@
+from flask import Flask, render_template, request
+
+app = Flask(_name_)
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        job = request.form.get("job")
+        pallet = request.form.get("pallet")
+        ofof = request.form.get("ofof")
+        initial = request.form.get("initial")
+        return render_template(
+            "index.html",
+            job=job,
+            pallet=pallet,
+            ofof=ofof,
+            initial=initial,
+            printed=True
+        )
+    return render_template("index.html", printed=False)
+
+if _name_ == "_main_":
+    app.run(debug=True)
